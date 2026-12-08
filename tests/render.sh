@@ -5,6 +5,8 @@ set -euo pipefail
 # A pre-push hook binds Git to the outer repo; Copier renders into scratch repos.
 git_local_env="$(git rev-parse --local-env-vars)"
 while IFS= read -r name; do [ -z "$name" ] || unset "$name"; done <<< "$git_local_env"
+# The hook also exports GIT_EXEC_PATH, which the git a stack's setup runs refuses to inherit.
+unset GIT_EXEC_PATH
 template="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 stacks=("$@")
 [ ${#stacks[@]} -gt 0 ] || mapfile -t stacks < <(cd "$template" && for d in */; do [ -e "$d{{ _copier_conf.answers_file }}.jinja" ] && echo "${d%/}"; done)
@@ -31,6 +33,13 @@ for stack in "${stacks[@]}"; do
     mise run setup >/dev/null
     git add -A
     mise run check
+    # An unparsed external payload must fail the type gate.
+    if [ -e src/external-data.d.ts ]; then
+      printf 'export function nameOf(raw: string): string {\n  const data = JSON.parse(raw);\n  return data.name;\n}\n' > src/unparsed-probe.ts
+      if mise run check > "$work/probe.log" 2>&1; then echo "unparsed payload passed check: $stack" >&2; exit 1; fi
+      grep -q 18046 "$work/probe.log" || { cat "$work/probe.log" >&2; echo "check failed for another reason: $stack" >&2; exit 1; }
+      rm src/unparsed-probe.ts
+    fi
     mise run test
     if mise tasks --json | grep -q '"name": "e2e"'; then mise run e2e; fi
     if mise tasks --json | grep -q '"name": "storybook-build"'; then mise run storybook-build >/dev/null; fi
