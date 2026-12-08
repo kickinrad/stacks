@@ -28,6 +28,7 @@ git -c user.email=t@t -c user.name=t commit -qam "docs: 📝 project edit"
 cd "$work/template"
 printf '\n- Release marker: v900.0.1.\n' >> _shared/base/STACK.md.partial
 printf '\nSeed change that must not reach existing projects.\n' >> _shared/base/AGENTS.md.partial
+printf '// Release marker: v900.0.1.\n' >> _shared/bun/external-data.d.ts.partial
 git -c user.email=t@t -c user.name=t commit -qam "chore: 🔧 owned and seeded change"
 git tag v900.0.1
 cd "$work/project"
@@ -36,11 +37,17 @@ grep -q '"template-behind"' "$work/before.json"
 grep -q '"latest": "v900.0.1"' "$work/before.json"
 "$copier_bin" update --quiet --defaults --trust
 grep -q "Release marker: v900.0.1" .agents/stack/STACK.md
+# The external data types sit under seeded src/ and are still owned.
+grep -q "Release marker: v900.0.1" src/external-data.d.ts
 grep -q "Project note." AGENTS.md
 ! grep -q "must not reach" AGENTS.md
 grep -q "_commit: v900.0.1" .copier-answers.yml
 python3 .agents/stack/check --json > "$work/after.json" || true
 ! grep -q '"template-behind"' "$work/after.json"
+mv src/external-data.d.ts "$work/held.d.ts"
+if python3 .agents/stack/check --structure > "$work/owned.txt"; then echo "check passed without the external data types" >&2; exit 1; fi
+grep -q "missing-owned: src/external-data.d.ts" "$work/owned.txt"
+mv "$work/held.d.ts" src/external-data.d.ts
 # A removed base facet is structural drift; an unreadable probe is "unknown", never clean.
 sed -i '/STACK.md/d' AGENTS.md
 if python3 .agents/stack/check --structure > "$work/facet.txt"; then echo "check passed without the STACK.md link" >&2; exit 1; fi
