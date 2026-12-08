@@ -5,7 +5,12 @@
       "linter": { "rules": { "style": { "noExportedImports": "off" } } }
     },
     {
-      // The EmDash starter renders CMS images without fixed sizes; review, don't block.
+      // The EmDash starter renders CMS images without fixed sizes and has regexes without the u flag; review, don't block.
       "includes": ["**/*.astro"],
-      "linter": { "rules": { "correctness": { "useImageSize": "warn" } } }
+      "linter": {
+        "rules": {
+          "correctness": { "useImageSize": "warn" },
+          "style": { "useUnicodeRegex": "warn" }
+        }
+      }
     }
