@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.1](https://github.com/kickinrad/stacks/compare/v0.11.0...v0.11.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* 🐛 remove the external data types file ([#44](https://github.com/kickinrad/stacks/issues/44)) ([bc3b637](https://github.com/kickinrad/stacks/commit/bc3b63749cfc6e32b672412dd490811b1ffeef5f))
+
 ## [0.11.0](https://github.com/kickinrad/stacks/compare/v0.10.0...v0.11.0) (2026-12-08)
 
 
