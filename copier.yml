@@ -23,7 +23,6 @@ _skip_if_exists:
   - phpstan-baseline.neon
   - wp-content/**
   - src/**
-  - "!src/external-data.d.ts"
   - tests/**
   - breacan.config.mjs
   - tokens/**
