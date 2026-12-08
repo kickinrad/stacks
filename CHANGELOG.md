@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.11.0](https://github.com/kickinrad/stacks/compare/v0.10.0...v0.11.0) (2026-12-08)
+
+
+### Features
+
+* ✨ type external data as unknown in the TypeScript stacks ([#42](https://github.com/kickinrad/stacks/issues/42)) ([bc1b7ec](https://github.com/kickinrad/stacks/commit/bc1b7ec30f5942e4cee21659c179836fa5f0a1a8))
+
+
+### Bug Fixes
+
+* 🐛 ignore the linked .claude/skills in Biome ([#32](https://github.com/kickinrad/stacks/issues/32)) ([fdd0b70](https://github.com/kickinrad/stacks/commit/fdd0b70b6fa2e109dc2f8206fbbaacbf6a439c93))
+* 🐛 own the external data types file ([#43](https://github.com/kickinrad/stacks/issues/43)) ([59002df](https://github.com/kickinrad/stacks/commit/59002df6c2f5855fe3e74f802814611f76270ec7))
+
 ## [0.10.0](https://github.com/kickinrad/stacks/compare/v0.9.0...v0.10.0) (2026-11-24)
 
 
