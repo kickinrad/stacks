@@ -7,7 +7,7 @@
 {%- if stack == 'python' %}
       "release-type": "python",
       "extra-files": [
-        { "type": "toml", "path": "uv.lock", "jsonpath": "$.package[?(@.name=='{{ project_name }}')].version" }
+        { "type": "toml", "path": "uv.lock", "jsonpath": "$.package[?(@.name.value=='{{ project_name }}')].version" }
       ]
 {%- else %}
       "release-type": "node"
