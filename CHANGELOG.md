@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.2](https://github.com/kickinrad/stacks/compare/v0.11.1...v0.11.2) (2026-12-14)
+
+
+### Bug Fixes
+
+* **python:** 🐛 bump uv.lock on release ([#47](https://github.com/kickinrad/stacks/issues/47)) ([94d73c9](https://github.com/kickinrad/stacks/commit/94d73c9b54af70bb79675f4835804a546507809b))
+
 ## [0.11.1](https://github.com/kickinrad/stacks/compare/v0.11.0...v0.11.1) (2026-12-08)
 
 
