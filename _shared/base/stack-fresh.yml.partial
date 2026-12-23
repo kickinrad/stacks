@@ -1,5 +1,6 @@
 # Generated from the {{ stack }} stack; `copier update` replaces this file.
-# Weekly: is this project behind the latest template, tools or lockfiles? A red run means "update".
+# Weekly: is this project behind the latest template, tools or lockfiles? A red run means "update";
+# an outdated tool other than breacan only warns.
 name: stack-fresh
 on:
   schedule:
@@ -15,5 +16,8 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # A cached binary already satisfies `latest`, so the check would measure the cache.
       - uses: jdx/mise-action@fc42bcc7ddbf51124c30f95a877a0c5168a3bfde # v5.2.1
+        with:
+          cache: false
       - run: python3 .agents/stack/check
