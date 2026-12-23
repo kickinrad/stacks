@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.11.3](https://github.com/kickinrad/stacks/compare/v0.11.2...v0.11.3) (2026-12-23)
+
+
+### Bug Fixes
+
+* 🐛 stop false stack-fresh failures from cached tools ([#55](https://github.com/kickinrad/stacks/issues/55)) ([ca736a5](https://github.com/kickinrad/stacks/commit/ca736a5813d094331dac9ef0e1023ec8786662fc))
+* **emdash:** 🐛 check and deploy with the cf CLI ([#53](https://github.com/kickinrad/stacks/issues/53)) ([365f026](https://github.com/kickinrad/stacks/commit/365f02675802cde6fe0034e0a8ae9b2f0fcf7edd))
+
 ## [0.11.2](https://github.com/kickinrad/stacks/compare/v0.11.1...v0.11.2) (2026-12-14)
 
 
