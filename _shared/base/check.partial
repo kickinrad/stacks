@@ -5,6 +5,9 @@
   .agents/stack/check              structure + freshness (local, badge, /stack check)
   .agents/stack/check --structure  facets only; CI runs this, so upstream releases never fail a PR
   .agents/stack/check --json       machine-readable result for the stack mod
+
+Any drift exits 1, except an outdated tool: it only warns, because tools release daily
+and `mise upgrade` changes no committed file. An outdated breacan still fails.
 """
 
 import json
@@ -128,7 +131,7 @@ def freshness(declared: dict[str, str]) -> tuple[list[dict[str, str]], str | Non
     if outdated is None:
         found.append(unknown("mise tools", code, err))
     else:
-        found.extend({"id": "tool-behind", "message": f"{name} {info.get('current')} → {info.get('latest')}: run mise upgrade"}
+        found.extend({"id": "tool-behind", "warning": name != "github:kickinrad/breacan", "message": f"{name} {info.get('current')} → {info.get('latest')}: run mise upgrade"}
                      for name, info in outdated.items())
     if (ROOT / "bun.lock").exists():
         code, out, err = run("bun", "outdated")
@@ -160,8 +163,14 @@ def main() -> int:
     else:
         print(f"stack {result['stack']} ({result['release']}): {len(findings)} drift")
         for finding in findings:
-            print(f"- {finding['id']}: {finding['message']}")
-    return 1 if findings else 0
+            line = f"{finding['id']}: {finding['message']}"
+            if not finding.get("warning"):
+                print(f"- {line}")
+            elif os.environ.get("GITHUB_ACTIONS"):
+                print(f"::warning::{line}")
+            else:
+                print(f"- {line} (warning)")
+    return 1 if any(not finding.get("warning") for finding in findings) else 0
 
 
 if __name__ == "__main__":
