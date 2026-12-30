@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.4](https://github.com/kickinrad/stacks/compare/v0.11.3...v0.11.4) (2026-12-30)
+
+
+### Bug Fixes
+
+* **bun:** 🐛 keep the ban on pnpm from reading as a command ([#59](https://github.com/kickinrad/stacks/issues/59)) ([c842898](https://github.com/kickinrad/stacks/commit/c842898c1ace6175a9cf032855a8a6707686b288))
+
 ## [0.11.3](https://github.com/kickinrad/stacks/compare/v0.11.2...v0.11.3) (2026-12-23)
 
 
