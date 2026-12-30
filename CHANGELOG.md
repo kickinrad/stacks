@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/kickinrad/stacks/compare/v0.11.4...v0.12.0) (2026-12-30)
+
+
+### Features
+
+* **base:** ✨ let CI run the tests in parts side by side ([#61](https://github.com/kickinrad/stacks/issues/61)) ([fd6f34e](https://github.com/kickinrad/stacks/commit/fd6f34e3eec6f54da24a5d566d8a62d41df714ff))
+
 ## [0.11.4](https://github.com/kickinrad/stacks/compare/v0.11.3...v0.11.4) (2026-12-30)
 
 
