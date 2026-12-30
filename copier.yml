@@ -115,6 +115,12 @@ samples:
   help: Render starter samples (example tokens, source and tests)? Say no when adopting an existing project.
   default: true
 
+test_parts:
+  type: int
+  help: How many parts should CI run the tests in, side by side? More than 1 needs tests that read TEST_PART.
+  default: 1
+  validator: "{% if not 1 <= test_parts <= 16 %}Use 1 to 16{% endif %}"
+
 publishes:
   type: bool
   help: Does another project install this by version (a mise or pipx tool, a release binary)? Adds release-please.

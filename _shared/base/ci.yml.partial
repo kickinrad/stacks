@@ -10,7 +10,16 @@ concurrency:
   group: {% raw %}${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}{% endraw %}
   cancel-in-progress: true
 jobs:
+{%- if test_parts > 1 %}
+  # `mise run test` reads TEST_PART, such as 1/4, and runs that part. A suite that ignores it runs whole in each.
+  part:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [{{ range(1, test_parts + 1) | join(", ") }}]
+{%- else %}
   check:
+{%- endif %}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -21,4 +30,21 @@ jobs:
       - run: python3 .agents/stack/check --structure
       - run: mise run setup
       - run: mise run check
+{%- if test_parts > 1 %}
+        if: matrix.part == 1
+{%- endif %}
       - run: mise run test
+{%- if test_parts > 1 %}
+        env:
+          TEST_PART: {% raw %}${{ matrix.part }}{% endraw %}/{{ test_parts }}
+  # The one name to require. It fails when any part did not pass.
+  check:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: test "$RESULT" = success
+        env:
+          RESULT: {% raw %}${{ needs.part.result }}{% endraw %}
+{%- endif %}
