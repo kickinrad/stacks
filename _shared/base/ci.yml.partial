@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [{{ range(1, test_parts + 1) | join(", ") }}]
+        part: [ {{ range(1, test_parts + 1) | join(", ") }} ]
 {%- else %}
   check:
 {%- endif %}
