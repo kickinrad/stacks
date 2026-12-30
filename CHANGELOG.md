@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.1](https://github.com/kickinrad/stacks/compare/v0.12.0...v0.12.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **base:** 🐛 space the list of test parts as the formatter wants ([#63](https://github.com/kickinrad/stacks/issues/63)) ([6487d7e](https://github.com/kickinrad/stacks/commit/6487d7e3acb0822d738fdd443e14847809c840c5))
+
 ## [0.12.0](https://github.com/kickinrad/stacks/compare/v0.11.4...v0.12.0) (2026-12-30)
 
 
